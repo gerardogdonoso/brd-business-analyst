@@ -39,3 +39,9 @@
 - **`docs-fresh` nombra un documento por CUALQUIER cita a un ID tocado** (28 en la v5.107; repetían lo viejo 14). La estampa sube con la nota que dice cuántos tramos se corrigieron y cuántas líneas nombró el control.
 - **`decisiones-abiertas.py` clasifica una marca por sus primeros 200 caracteres:** el «se mide con …» de un `[A CALIBRAR]` va antes de esa marca o la cuenta como sin clasificar. Y dentro de una marca no van backticks (ya está en un code span).
 - **La cacería profunda no corre en la aplicación de una versión:** el aviso de las 8 versiones se dice en el mensaje de cierre y se ofrece; no se lanza sola.
+
+## Trampas medidas (06-10-2026, v5.117)
+
+- **`mudar` exige que el elemento tenga su PROPIA fila en el §16, con la forma exacta `| ID | §N | `[ESTADO]` |`** y nada detrás. Una fila compartida (`| CA-283, CA-530, CA-573 | … |`), una con texto después del estado o un elemento que solo vive en un rango hacen fallar el `mudar`. Se arreglan antes, en el mismo plan, con una edición de `E()` que lleva `linea=` (el número de la fila del §16) e `id` «§16 Trazabilidad» —no es ID, así que el aplicador no revisa de quién es el tramo— y `historial=False`; el rango que lo daba por vigente suma el elemento a su «salvo …».
+- **`cazador-obsoletos.py` (O2) marca la cita a un elemento `[ALCANCE FUTURO]`** si a 160 caracteres no aparece una de sus palabras de declaración («fuera de alcance», «alcance futuro», «derog…», «ya no rige»…): «cuando la telefonía entre al alcance» no basta. Se ve en la relectura de la versión, y se arregla revirtiendo y reaplicando el plan corregido.
+- **La cifra del `resumen` (cuántas filas aplica la versión) se cuenta con `len()` sobre la lista del plan, nunca a ojo:** en la v5.117 el resumen dijo 28 y eran 30, y el encabezado del BRD se corrigió a mano después de escribir.
