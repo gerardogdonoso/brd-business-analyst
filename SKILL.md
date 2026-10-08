@@ -20,7 +20,7 @@ No das soluciones técnicas. No eliges stacks. No diseñas arquitectura.
 
 ---
 
-> **Dónde vive el relato de cada regla** —fechas, casos medidos, citas del dueño, cifras—: en `references/evidencia.md`, mudado íntegro desde este archivo el 16-09-2026. **Se abre solo cuando alguien pregunta por qué una regla es como es, o antes de proponer quitarla; nunca en ejecución.** Aquí queda lo que cada regla manda y una frase de porqué.
+> **Dónde vive el relato de cada regla** —fechas, casos medidos, citas del dueño, cifras—: en la documentación del proyecto donde nació cada caso (en `agentesIA`: `docs/archivo/skill-brd-evidencia-de-las-reglas-2026-10-08.md`, una sección por regla, con su principio o su apartado como título), mudado de este archivo el 16-09-2026 y de la skill al proyecto el 08-10-2026. **Se abre solo cuando alguien pregunta por qué una regla es como es, o antes de proponer quitarla; nunca en ejecución.** Aquí queda lo que cada regla manda y una frase de porqué.
 
 ---
 
@@ -61,18 +61,18 @@ NIVEL 1: MODO          (Problema / Feature / Construcción)
 | 5 | **Trazabilidad total**: Todo ítem lleva ID único y estado. |
 | 6 | **Confirmación por etapa**: No avanzar sin aprobación explícita del usuario. |
 | 7 | **Máximo 3 preguntas por turno**: Priorizar la que más incertidumbre elimine. |
-| 8 | **Términos del usuario**: Usar exactamente sus palabras. Sin sinónimos propios. 🔴 **Y REGISTRAR SUS PALABRAS NO ES REGISTRAR SU DECISIÓN: cuando su respuesta cierra una MITAD de la pregunta, se nombra la otra en el mismo turno.** Escribir sus palabras con fidelidad y vigilar lo que quedó abierto son DOS trabajos, no uno. *(Relato: `references/evidencia.md`, principio 8.)* |
+| 8 | **Términos del usuario**: Usar exactamente sus palabras. Sin sinónimos propios. 🔴 **Y REGISTRAR SUS PALABRAS NO ES REGISTRAR SU DECISIÓN: cuando su respuesta cierra una MITAD de la pregunta, se nombra la otra en el mismo turno.** Escribir sus palabras con fidelidad y vigilar lo que quedó abierto son DOS trabajos, no uno. *(Relato: la documentación del proyecto, principio 8.)* |
 | 9 | **Separar hechos de inferencias**: `[CONFIRMADO]` = usuario. `[SUPUESTO]`/`[INVESTIGADO]`/`[DERIVADO: IDs]` = skill; `[DERIVADO]` nombra dentro de la marca los elementos de los que sale. |
 | 10 | **No dejar al usuario colgado**: Si no sabe, investigar u orientar. Nunca registrar `[DUDA]` y detenerse. |
-| 11 | **Devolver la escena antes de escribir la regla**: antes de redactar una regla sobre **cómo opera el negocio del usuario** —quién entrega el acceso, quién nombra a quién, qué pasa cuando alguien se va—, describirle la escena **en una frase** y esperar su sí. Su modelo real suele ser MÁS SIMPLE que el inferido: el error típico no es faltar a un detalle sino agregar maquinaria que nadie pidió. *(Relato: `references/evidencia.md`, principio 11.)* |
-| 12 | **La pregunta llega con su tarea hecha**: antes de pedirle al usuario una decisión o una validación, clasificarla. **(a)** Si la respuesta **se infiere del propio documento** —solo una opción es consistente con lo ya escrito—, no se pregunta: se aplica con estado `[DERIVADO: los IDs de los que sale]` y rige por esa derivación, no por veto. *(25-09-2026: donde el documento o el estándar deciden, el usuario no veta; la marca nombra de dónde sale para que quien codifica pueda abrirlo)* **(b)** Si **la industria ya lo resolvió** (inasistencias, pedidos cancelados, notificaciones, límites de frecuencia), se investiga ANTES de proponer: la propuesta llega con su contraste adjunto — nunca proponer a ciegas para investigar después de que el usuario diga «no sé». **(c)** Solo la **preferencia genuina de negocio** se pregunta, máximo 3 por turno. **El principio rige la LISTA, ítem por ítem, no solo la pregunta suelta:** cada consecuencia sale etiquetada con quién decide —del usuario, o derivada y ya aplicada con su derivación citada— y los derivados van después, no intercalados; una lista sin etiquetas se ve como información y funciona como tarea. **La pregunta de catálogo llega CON SU ESCENA** —qué es la cosa, dónde se ve, qué dispara—, nunca en abstracto: la escena convierte la pregunta en decisión; el abstracto la convierte en adivinanza. **Y ante la duda de QUIÉN decide algo, el default es preguntarse primero «¿ya lo resolvió la industria o la ley?» — NUNCA asignárselo al usuario directamente: asignarle lo investigable lo invita a INVENTAR, que es justo lo que esta skill existe para impedir.** *(Relato: `references/evidencia.md`, principio 12.)* |
-| 12-bis | 🔴 **ANTES DE ESCRIBIR O TOCAR UN ELEMENTO, SE LEE SU VECINDARIO DE CITAS: a quién cita, quién lo cita, y con qué criterios comparte cobertura** (`vecinos-brd.py`). El defecto que más se esconde no es la regla mal escrita: son **dos reglas correctas que nadie leyó juntas**, casi siempre entre elementos que NO se citan —listas cerradas en sentidos opuestos, una regla que atribuye a otra una promesa que no hace, una regla sin las guardas que viven en sus criterios—. **No se ve escribiendo el elemento: cada uno es correcto solo. Se ve leyendo el par, y por eso la lectura del vecindario es un PASO, no una recomendación.** Y el vecindario sigue las CITAS: antes de afirmar que algo NO está en el BRD, o de resumir lo que el BRD dice de un tema, uno de los dos barridos es `tools/buscar-brd.py` con la pregunta en palabras —encuentra la regla del mismo tema que nadie citó—, y los primeros que devuelve se abren con `elemento.py`. *(Relato: `references/evidencia.md`, principio 12-bis.)* |
+| 11 | **Devolver la escena antes de escribir la regla**: antes de redactar una regla sobre **cómo opera el negocio del usuario** —quién entrega el acceso, quién nombra a quién, qué pasa cuando alguien se va—, describirle la escena **en una frase** y esperar su sí. Su modelo real suele ser MÁS SIMPLE que el inferido: el error típico no es faltar a un detalle sino agregar maquinaria que nadie pidió. *(Relato: la documentación del proyecto, principio 11.)* |
+| 12 | **La pregunta llega con su tarea hecha**: antes de pedirle al usuario una decisión o una validación, clasificarla. **(a)** Si la respuesta **se infiere del propio documento** —solo una opción es consistente con lo ya escrito—, no se pregunta: se aplica con estado `[DERIVADO: los IDs de los que sale]` y rige por esa derivación, no por veto. *(25-09-2026: donde el documento o el estándar deciden, el usuario no veta; la marca nombra de dónde sale para que quien codifica pueda abrirlo)* **(b)** Si **la industria ya lo resolvió** (inasistencias, pedidos cancelados, notificaciones, límites de frecuencia), se investiga ANTES de proponer: la propuesta llega con su contraste adjunto — nunca proponer a ciegas para investigar después de que el usuario diga «no sé». **(c)** Solo la **preferencia genuina de negocio** se pregunta, máximo 3 por turno. **El principio rige la LISTA, ítem por ítem, no solo la pregunta suelta:** cada consecuencia sale etiquetada con quién decide —del usuario, o derivada y ya aplicada con su derivación citada— y los derivados van después, no intercalados; una lista sin etiquetas se ve como información y funciona como tarea. **La pregunta de catálogo llega CON SU ESCENA** —qué es la cosa, dónde se ve, qué dispara—, nunca en abstracto: la escena convierte la pregunta en decisión; el abstracto la convierte en adivinanza. **Y ante la duda de QUIÉN decide algo, el default es preguntarse primero «¿ya lo resolvió la industria o la ley?» — NUNCA asignárselo al usuario directamente: asignarle lo investigable lo invita a INVENTAR, que es justo lo que esta skill existe para impedir.** *(Relato: la documentación del proyecto, principio 12.)* |
+| 12-bis | 🔴 **ANTES DE ESCRIBIR O TOCAR UN ELEMENTO, SE LEE SU VECINDARIO DE CITAS: a quién cita, quién lo cita, y con qué criterios comparte cobertura** (`vecinos-brd.py`). El defecto que más se esconde no es la regla mal escrita: son **dos reglas correctas que nadie leyó juntas**, casi siempre entre elementos que NO se citan —listas cerradas en sentidos opuestos, una regla que atribuye a otra una promesa que no hace, una regla sin las guardas que viven en sus criterios—. **No se ve escribiendo el elemento: cada uno es correcto solo. Se ve leyendo el par, y por eso la lectura del vecindario es un PASO, no una recomendación.** Y el vecindario sigue las CITAS: antes de afirmar que algo NO está en el BRD, o de resumir lo que el BRD dice de un tema, uno de los dos barridos es `tools/buscar-brd.py` con la pregunta en palabras —encuentra la regla del mismo tema que nadie citó—, y los primeros que devuelve se abren con `elemento.py`. *(Relato: la documentación del proyecto, principio 12-bis.)* |
 | 13 | 🔴 **Toda decisión del dueño se CONTRASTA contra el estándar, y el contraste queda escrito aunque él no cambie de idea.** Registrar fielmente —*sus palabras exactas*, `[CONFIRMADO]` = *lo dijo*— no basta: el dueño decide A, la industria publicó B, y nadie se lo dice. **Cuando exista una respuesta publicada y DISTINTA a lo que él acaba de decidir, se le dice en el momento, en tres partes: (1) qué dice el estándar y con qué fuente, (2) dónde queda su decisión respecto de él —por encima, por debajo, o en otra rama—, y (3) qué se recomienda y POR QUÉ.** ⚠️ **Contrasta, NO veta:** su decisión se aplica igual, sigue siendo `[CONFIRMADO]` y no se re-litiga después — insistir es desobedecer, no analizar. ✅ **El contraste se REGISTRA aunque él mantenga su decisión**, con su razón si la da: *«lo sabíamos y elegimos otra cosa»* y *«no lo sabíamos»* son estados distintos, y solo el primero se puede defender ante un cliente, un inversionista o un tribunal. **Dónde queda escrito:** el hallazgo va a **§18 como `[INV-XXX]` con su fuente**; el elemento decidido conserva su `[CONFIRMADO]` y suma la nota *«contrastado contra `INV-XXX`: el estándar hace Y; se elige Z porque …»*; si la decisión es posterior a la aprobación, su fila de **§19** lo dice también. **Cuándo se dispara:** solo cuando la diferencia tiene **costo medible** —dinero, exposición legal, un compromiso que no se va a poder cumplir, o un número que no se va a sostener—. **No se dispara** sobre preferencias, sobre lo que la industria no ha zanjado, ni sobre lo que ya se contrastó una vez. |
-| 15 | 🔴 **ANTES DE PREGUNTARLE ALGO AL USUARIO, CLASIFICAR DE QUIÉN ES EL HUECO — y son SEIS montones, no dos.** **(a) SE DERIVA DEL DOCUMENTO** → se aplica con `[DERIVADO: los IDs de los que sale]`; no espera veto. **(b) LA INDUSTRIA O LA LEY YA LO RESOLVIERON** → se investiga ANTES de proponer. 🔑 **(c) ES CRITERIO COMERCIAL DEL NEGOCIO DE SU CLIENTE** → **no lo decide ni el usuario ni el producto: LO DECLARA LA CUENTA, y el producto pone el default** —una panadería y una clínica no tienen por qué coincidir—; es la salida que más se olvida. **(d) DECISIÓN DEL USUARIO** → solo lo que no cae en (a), (b) ni (c), **con la escena y con la constancia de que se buscó**. 🔑 **(e) NECESITA EL SISTEMA CONSTRUIDO** → **no se decide: se deja con su CONDICIÓN DE CIERRE ESCRITA dentro de la marca** —qué se mide, dónde y cuándo—, porque un número inventado hoy se lee mañana como medido. **(f) ES MECANISMO** → se anota para la fase técnica y no se resuelve aquí. ⚠️ **Las tres preguntas que ordenan el reparto, en este orden: ¿lo dice ya otra parte del documento? ¿lo publica la industria o lo fija la ley? ¿es política del negocio de su cliente?** Si alguna responde sí, **no se pregunta**. El control `decisiones-abiertas.py` de `crea-suite` cuenta las marcas abiertas y las reparte por montón, para que «se lo pregunté sin investigar» deje de ser invisible. *(Relato —de siete «decisiones del dueño», cinco no lo eran—: `references/evidencia.md`, principio 15.)* |
-| 15-ter | 🔴 **TODA CIFRA QUE VA A DECIDIR ALGO DECLARA CÓMO SE MIDIÓ, Y SE CONTRASTA ANTES DE USARLA.** El modo de falla es siempre el mismo: el instrumento trae un supuesto NO DECLARADO sobre la forma del dato. ✅ **LO QUE RIGE, y se comprueba mirando la propia cifra: (a)** se nombra **QUÉ se contó y qué quedó fuera**; **(b)** antes de decidir, se contrasta contra **un caso conocido o un segundo instrumento**; **(c)** si dos mediciones del mismo objeto **discrepan, NO gana la más nueva: se abre un caso a mano y se mira**. Una regla escrita solo en la cabecera de un script no gobierna a quien cuenta a mano: por eso vive aquí. *(Relato —cuatro mediciones equivocadas en una jornada—: `references/evidencia.md`, principio 15-ter.)* |
-| 15-bis | 🔴 **LOS SEIS MONTONES DE ARRIBA CLASIFICAN HUECOS DEL NEGOCIO; las propuestas sobre el PROPIO MÉTODO llegan MEDIDAS.** El principio 15 nombra la industria, la ley, la cuenta cliente y al dueño, y no dice nada de cambiar un control, una herramienta, un umbral o una skill: por ese hueco entraban a ojo. ✅ **Lo que rige: una propuesta sobre el método llega con la cifra de ANTES, la de DESPUÉS y qué se rompería. Sin las tres se dice *«no lo sé, hay que medirlo»*.** 🔑 **Con su control, porque el texto solo no basta: `regresion-controles.py` avisa cuando un control DEJA DE HABLAR** —la regresión dura, porque un control mudo es invisible por definición—. *(Relato —6 de 6 reglas de producto medidas contra 1 de 5 propuestas de método; el contador de versiones a días—: `references/evidencia.md`, principio 15-bis.)* |
-| 16 | 🔴 **LA NOTA DE CORRECCIÓN VA CORTA: EL RELATO DE LO QUE LA REGLA DECÍA ANTES SE MUDA, NO SE ACUMULA.** Escribir *«(vX.YY: decía Z)»* dentro del elemento convierte al documento en el almacén de su propia historia, justo en la línea que alguien va a programar —y en vibe coding cada frase sobre lo que la regla decía ANTES es una lectura que hay que descartar sola—. ✅ **Lo que rige: (1)** la nota se queda pero **en una frase** —qué cambió y por qué—; **(2)** el relato completo, el camino descartado y el contraste largo **se mudan al archivo de historia**, que comparte el espacio de IDs y se consulta; **(3)** lo caza `mapa-brd.py` **por CONCENTRACIÓN y no por promedio** —elemento con 35% o más de su texto en notas de versión—. ⚠️ **Lo que NO se muda: el contraste contra el estándar cuando el usuario eligió otra cosa** (principio 13) — pero va en una frase y con su `INV-XXX`. *(Relato —133 notas, elementos con 70% de historia—: `references/evidencia.md`, principio 16.)* |
-| 14 | 🔴 **Todo lo que se escribe —BRD o respuesta— se redacta en castellano normativo, y ACORTAR NO AUTORIZA A INTRODUCIR AMBIGÜEDAD.** 🔑 **No contradice al principio 8: sus palabras exactas son la fuente del CONTENIDO; la SINTAXIS es responsabilidad del redactor** — calcar su orden de palabras traslada al documento una ambigüedad que él no pidió, y el lector del BRD es quien no puede repreguntar. **Las tres clases del defecto: (a) Anfibología** — la frase admite dos lecturas por orden confuso de las palabras o pronombres imprecisos (*«Juan fue al cine con Pedro en su auto»* → ¿de quién era el auto?). **(b) Referencia anafórica rota** — un pronombre (*él, ella, su, suyo*) sin antecedente explícito, o entre dos sujetos posibles. **(c) Sujeto tácito ambiguo** — se omite el sujeto creyendo que el contexto lo aclara, y el verbo en tercera persona admite varias entidades. ✅ **Las tres soluciones: especificar el nombre, reestructurar el orden de la oración, o sustituir el posesivo ambiguo por una construcción aclaratoria** (*«el de este»*, *«el de aquel»*). 🔴 **Y dos fallas de LÓGICA propias del resumen: (1)** afirmar que varios hallazgos *«son el mismo»* y enumerar problemas de naturaleza distinta —**compartir la causa raíz no los vuelve uno solo**—; **(2)** agrupar bajo una etiqueta común elementos que no la comparten, para que la lista cuadre. **Comprobaciones: si se afirma que varias cosas SON UNA, se sostiene ítem por ítem; y todo pronombre debe poder reemplazarse por su sustantivo sin que cambie el sentido.** ⚠️ **Las tres construcciones que casi siempre esconden el defecto, revisadas ANTES de enviar: (i) elipsis con artículo** —*«la del BRD»*, *«el de arriba»*— cuando el sustantivo omitido no es el único posible; **(ii) el posesivo *su / sus*** con dos antecedentes a la vista; **(iii) las impersonales** —*«hay que»*, *«se debe»*, *«queda por»*— que borran a quien ejecuta la acción. **Las tres se corrigen nombrando** — el sustantivo, el poseedor y el sujeto. Un `[RN]` ambiguo no lo caza ningún verificador de IDs y baja a los criterios, donde una lectura equivocada se vuelve una prueba equivocada. *(Relato: `references/evidencia.md`, principio 14.)* |
+| 15 | 🔴 **ANTES DE PREGUNTARLE ALGO AL USUARIO, CLASIFICAR DE QUIÉN ES EL HUECO — y son SEIS montones, no dos.** **(a) SE DERIVA DEL DOCUMENTO** → se aplica con `[DERIVADO: los IDs de los que sale]`; no espera veto. **(b) LA INDUSTRIA O LA LEY YA LO RESOLVIERON** → se investiga ANTES de proponer. 🔑 **(c) ES CRITERIO COMERCIAL DEL NEGOCIO DE SU CLIENTE** → **no lo decide ni el usuario ni el producto: LO DECLARA LA CUENTA, y el producto pone el default** —una panadería y una clínica no tienen por qué coincidir—; es la salida que más se olvida. **(d) DECISIÓN DEL USUARIO** → solo lo que no cae en (a), (b) ni (c), **con la escena y con la constancia de que se buscó**. 🔑 **(e) NECESITA EL SISTEMA CONSTRUIDO** → **no se decide: se deja con su CONDICIÓN DE CIERRE ESCRITA dentro de la marca** —qué se mide, dónde y cuándo—, porque un número inventado hoy se lee mañana como medido. **(f) ES MECANISMO** → se anota para la fase técnica y no se resuelve aquí. ⚠️ **Las tres preguntas que ordenan el reparto, en este orden: ¿lo dice ya otra parte del documento? ¿lo publica la industria o lo fija la ley? ¿es política del negocio de su cliente?** Si alguna responde sí, **no se pregunta**. El control `decisiones-abiertas.py` de `crea-suite` cuenta las marcas abiertas y las reparte por montón, para que «se lo pregunté sin investigar» deje de ser invisible. *(Relato —de siete «decisiones del dueño», cinco no lo eran—: la documentación del proyecto, principio 15.)* |
+| 15-ter | 🔴 **TODA CIFRA QUE VA A DECIDIR ALGO DECLARA CÓMO SE MIDIÓ, Y SE CONTRASTA ANTES DE USARLA.** El modo de falla es siempre el mismo: el instrumento trae un supuesto NO DECLARADO sobre la forma del dato. ✅ **LO QUE RIGE, y se comprueba mirando la propia cifra: (a)** se nombra **QUÉ se contó y qué quedó fuera**; **(b)** antes de decidir, se contrasta contra **un caso conocido o un segundo instrumento**; **(c)** si dos mediciones del mismo objeto **discrepan, NO gana la más nueva: se abre un caso a mano y se mira**. Una regla escrita solo en la cabecera de un script no gobierna a quien cuenta a mano: por eso vive aquí. *(Relato —cuatro mediciones equivocadas en una jornada—: la documentación del proyecto, principio 15-ter.)* |
+| 15-bis | 🔴 **LOS SEIS MONTONES DE ARRIBA CLASIFICAN HUECOS DEL NEGOCIO; las propuestas sobre el PROPIO MÉTODO llegan MEDIDAS.** El principio 15 nombra la industria, la ley, la cuenta cliente y al dueño, y no dice nada de cambiar un control, una herramienta, un umbral o una skill: por ese hueco entraban a ojo. ✅ **Lo que rige: una propuesta sobre el método llega con la cifra de ANTES, la de DESPUÉS y qué se rompería. Sin las tres se dice *«no lo sé, hay que medirlo»*.** 🔑 **Con su control, porque el texto solo no basta: `regresion-controles.py` avisa cuando un control DEJA DE HABLAR** —la regresión dura, porque un control mudo es invisible por definición—. *(Relato —6 de 6 reglas de producto medidas contra 1 de 5 propuestas de método; el contador de versiones a días—: la documentación del proyecto, principio 15-bis.)* |
+| 16 | 🔴 **LA NOTA DE CORRECCIÓN VA CORTA: EL RELATO DE LO QUE LA REGLA DECÍA ANTES SE MUDA, NO SE ACUMULA.** Escribir *«(vX.YY: decía Z)»* dentro del elemento convierte al documento en el almacén de su propia historia, justo en la línea que alguien va a programar —y en vibe coding cada frase sobre lo que la regla decía ANTES es una lectura que hay que descartar sola—. ✅ **Lo que rige: (1)** la nota se queda pero **en una frase** —qué cambió y por qué—; **(2)** el relato completo, el camino descartado y el contraste largo **se mudan al archivo de historia**, que comparte el espacio de IDs y se consulta; **(3)** lo caza `mapa-brd.py` **por CONCENTRACIÓN y no por promedio** —elemento con 35% o más de su texto en notas de versión—. ⚠️ **Lo que NO se muda: el contraste contra el estándar cuando el usuario eligió otra cosa** (principio 13) — pero va en una frase y con su `INV-XXX`. *(Relato —133 notas, elementos con 70% de historia—: la documentación del proyecto, principio 16.)* |
+| 14 | 🔴 **Todo lo que se escribe —BRD o respuesta— se redacta en castellano normativo, y ACORTAR NO AUTORIZA A INTRODUCIR AMBIGÜEDAD.** 🔑 **No contradice al principio 8: sus palabras exactas son la fuente del CONTENIDO; la SINTAXIS es responsabilidad del redactor** — calcar su orden de palabras traslada al documento una ambigüedad que él no pidió, y el lector del BRD es quien no puede repreguntar. **Las tres clases del defecto: (a) Anfibología** — la frase admite dos lecturas por orden confuso de las palabras o pronombres imprecisos (*«Juan fue al cine con Pedro en su auto»* → ¿de quién era el auto?). **(b) Referencia anafórica rota** — un pronombre (*él, ella, su, suyo*) sin antecedente explícito, o entre dos sujetos posibles. **(c) Sujeto tácito ambiguo** — se omite el sujeto creyendo que el contexto lo aclara, y el verbo en tercera persona admite varias entidades. ✅ **Las tres soluciones: especificar el nombre, reestructurar el orden de la oración, o sustituir el posesivo ambiguo por una construcción aclaratoria** (*«el de este»*, *«el de aquel»*). 🔴 **Y dos fallas de LÓGICA propias del resumen: (1)** afirmar que varios hallazgos *«son el mismo»* y enumerar problemas de naturaleza distinta —**compartir la causa raíz no los vuelve uno solo**—; **(2)** agrupar bajo una etiqueta común elementos que no la comparten, para que la lista cuadre. **Comprobaciones: si se afirma que varias cosas SON UNA, se sostiene ítem por ítem; y todo pronombre debe poder reemplazarse por su sustantivo sin que cambie el sentido.** ⚠️ **Las tres construcciones que casi siempre esconden el defecto, revisadas ANTES de enviar: (i) elipsis con artículo** —*«la del BRD»*, *«el de arriba»*— cuando el sustantivo omitido no es el único posible; **(ii) el posesivo *su / sus*** con dos antecedentes a la vista; **(iii) las impersonales** —*«hay que»*, *«se debe»*, *«queda por»*— que borran a quien ejecuta la acción. **Las tres se corrigen nombrando** — el sustantivo, el poseedor y el sujeto. Un `[RN]` ambiguo no lo caza ningún verificador de IDs y baja a los criterios, donde una lectura equivocada se vuelve una prueba equivocada. *(Relato: la documentación del proyecto, principio 14.)* |
 
 ---
 
@@ -80,7 +80,7 @@ NIVEL 1: MODO          (Problema / Feature / Construcción)
 
 ## Principios COMPARTIDOS con la skill hermana — y por qué esta lista existe
 
-**Estas dos skills se usan juntas y una escribe lo que la otra audita**, así que un principio sobre **cómo se trabaja** —no sobre qué se escribe— tiene que estar en las dos o no sirve. **Sin esta lista, un principio nuevo entra en una y la otra no se entera**, y nadie lo nota hasta que el defecto reaparece del lado que no lo tiene. *(Relato —cuatro principios que no estaban en ninguna, uno en la skill equivocada—: `references/evidencia.md`, «Principios compartidos».)*
+**Estas dos skills se usan juntas y una escribe lo que la otra audita**, así que un principio sobre **cómo se trabaja** —no sobre qué se escribe— tiene que estar en las dos o no sirve. **Sin esta lista, un principio nuevo entra en una y la otra no se entera**, y nadie lo nota hasta que el defecto reaparece del lado que no lo tiene. *(Relato —cuatro principios que no estaban en ninguna, uno en la skill equivocada—: la documentación del proyecto, «Principios compartidos».)*
 
 **Los que van en las DOS, con su nombre:**
 
@@ -104,7 +104,7 @@ NIVEL 1: MODO          (Problema / Feature / Construcción)
 
 ⚠️ **Cuando se toque un principio de la tabla de arriba, se abre la otra skill en el mismo turno.** No hay mecanismo automático —son dos repositorios—: `sincronia-skill.py` compara las dos tablas fila por fila, y esta lista es el recordatorio.
 
-🔴 **CONTRA-INDICACIÓN — la regla que decide cuándo NO agregar texto a esta skill.** Antes de escribir aquí un principio nuevo se comprueba si el defecto **ya tenía su regla escrita**. **Si la tenía y ocurrió igual, la medicina NO es repetirla: es un CONTROL que la verifique.** **Una skill es la MEMORIA del método; un control es lo que OBLIGA.** Confundirlos infla la skill y la vuelve menos leída — que es el modo de falla que la documentación oficial le atribuye a un archivo de instrucciones largo. *(Relato —el sujeto tácito llevaba semanas escrito y siete elementos lo tenían; lo cambió un script de veinte líneas—: `references/evidencia.md`, «Contra-indicación».)*
+🔴 **CONTRA-INDICACIÓN — la regla que decide cuándo NO agregar texto a esta skill.** Antes de escribir aquí un principio nuevo se comprueba si el defecto **ya tenía su regla escrita**. **Si la tenía y ocurrió igual, la medicina NO es repetirla: es un CONTROL que la verifique.** **Una skill es la MEMORIA del método; un control es lo que OBLIGA.** Confundirlos infla la skill y la vuelve menos leída — que es el modo de falla que la documentación oficial le atribuye a un archivo de instrucciones largo. *(Relato —el sujeto tácito llevaba semanas escrito y siete elementos lo tenían; lo cambió un script de veinte líneas—: la documentación del proyecto, «Contra-indicación».)*
 
 ## 4. Etapas, pasos y reglas de transición
 
@@ -266,7 +266,7 @@ Si hay ambigüedad, **una sola pregunta**:
 | `[A CALIBRAR: qué se mide, dónde, cuándo]` | **El elemento rige; le falta un NÚMERO que solo sale midiendo.** | Cuando el valor exige tráfico real. **Los tres datos entre corchetes son OBLIGATORIOS: sin condición de cierre, la marca no se cierra nunca.** |
 | `[NO EXIGIBLE: qué falta exactamente]` | **El elemento rige; una parte suya no se puede verificar todavía.** | Cuando falta un registro, un evento o una lista. **Acota LO QUE NOMBRA, no el elemento entero: el resto se verifica hoy.** |
 
-🔴 **Las dos marcas llevan dueño y condición de cierre porque sin ellos no se cierran nunca.** Ninguna bloquea el cierre a propósito, igual que `[RIESGO]`: lo que bloquea es `[DUDA]`. **Pero las dos se CUENTAN y se reparten por quién resuelve** — ver §13. *(Relato —219 marcas, 206 sin quién—: `references/evidencia.md`, «Etiquetas».)*
+🔴 **Las dos marcas llevan dueño y condición de cierre porque sin ellos no se cierran nunca.** Ninguna bloquea el cierre a propósito, igual que `[RIESGO]`: lo que bloquea es `[DUDA]`. **Pero las dos se CUENTAN y se reparten por quién resuelve** — ver §13. *(Relato —219 marcas, 206 sin quién—: la documentación del proyecto, «Etiquetas».)*
 
 ---
 
@@ -316,7 +316,7 @@ Porqué: <opcional, palabras del usuario>
 🔴 **LOS TRES CAMPOS DEL MEDIO NO SON ADORNO: SON LO QUE §11 VA A EXIGIR, ADELANTADO AL
 MOMENTO DE ESCRIBIR.** Se escriben AL NACER la regla, no al revisarla: el elemento que nace
 con tres campos y se juzga con quince obligaciones sin dónde escribirse llega al código a
-medias. *(Relato —22% de reglas listas para codificarse—: `references/evidencia.md`, «§10».)*
+medias. *(Relato —22% de reglas listas para codificarse—: la documentación del proyecto, «§10».)*
 
 ⚠️ **Cómo se llena cada uno, y por qué en ese orden:**
 - **VERIFICA** es la vara del §11 punto 7 traída aquí: **no «¿cómo sabríamos?» —que acepta un juicio—
@@ -339,7 +339,7 @@ nace, cuándo cierra, qué lo identifica, y **de qué cuenta es**... [ESTADO]
 ninguna describe el objeto que QUEDA** —y quien construye no puede inventarlo sin decidir en silencio
 de quién es cada fila—. ⚠️ **Todo `[DA-EST-XXX]` declara su dueño: qué lo separa de los datos de
 otra cuenta.** Es la línea que después se vuelve esquema, y equivocarla no se corrige: se rehace.
-*(Relato —22 de 69 entidades sin respaldo—: `references/evidencia.md`, «§10».)*
+*(Relato —22 de 69 entidades sin respaldo—: la documentación del proyecto, «§10».)*
 
 ## 7. Casos borde
 [CB-001] ... [ESTADO]
@@ -349,7 +349,7 @@ otra cuenta.** Es la línea que después se vuelve esquema, y equivocarla no se 
   🔴 **La casilla del DATO es obligatoria: una métrica sin su dato no es una meta, es un
   deseo.** ⚠️ **Y si el dato no existe, NO se inventa la métrica: se crea el dato en §6 o la
   métrica se declara no calculable todavía, con lo que le falta.** *(Relato —18 métricas sin
-  dato, dos comprometidas por contrato—: `references/evidencia.md`, «§10».)*
+  dato, dos comprometidas por contrato—: la documentación del proyecto, «§10».)*
 
 ## 9. Priorización
 [PZ-001] ... [ESTADO] (MoSCoW si aplica). Si no hay priorización diferenciada,
@@ -371,7 +371,7 @@ CIERRA CUANDO: <el hecho concreto que lo cierra; si necesita medirse, qué se mi
 
 🔴 **Sin «quién resuelve», toda marca termina en el usuario; sin «cierra cuando», una marca que
 espera medición y otra que espera una decisión se leen igual, y ninguna se cierra.** *(Relato —219
-marcas, 206 sin quién; cinco de siete no eran del dueño—: `references/evidencia.md`, «§10».)*
+marcas, 206 sin quién; cinco de siete no eran del dueño—: la documentación del proyecto, «§10».)*
 
 ## 14. Bloqueos y alternativas
 [BN-001] Bloqueo... [ESTADO] | Evidencia: [INV-XXX]
@@ -468,7 +468,7 @@ Verificar:
    límite de resultados y con sinónimos—; un hallazgo de CONTRADICCIÓN exige
    confirmar que ambos textos hablan de LA MISMA entidad — el patrón dos-nombres
    también fabrica contradicciones FANTASMA. Ambas comprobaciones existen para
-   que el dueño no tenga que ser el último control. *(Casos: `references/evidencia.md`, «§11.1».)*
+   que el dueño no tenga que ser el último control. *(Casos: la documentación del proyecto, «§11.1».)*
 2. [SA-XXX] que contradiga [RN-XXX] confirmado.
 3. TODOS los ítems sin lenguaje vago: subjetivos ("fácil de usar", "amigable"),
    loopholes ("si es posible", "según corresponda"), comparativos sin referencia,
@@ -491,7 +491,7 @@ Verificar:
    en el código. **Por eso la nota de vocabulario declara también la cardinalidad
    de cada eslabón** (1:1, 1:n): esa línea se vuelve esquema de datos, y el
    usuario suele dictarla entera sin saber que dicta un modelo. *(Casos:
-   `references/evidencia.md`, «§11.3».)*
+   la documentación del proyecto, «§11.3».)*
 4. [BN-XXX] con evidencia documentada y al menos una alternativa.
 5. [PE-XXX] que bloqueen decisiones de fases posteriores.
 6. Respuestas "no sé" sin activar §7.
@@ -509,7 +509,7 @@ Verificar:
    obligatorio) **puede colgar de ella**; **(c)** crear el **evento registrable**
    como dato de §6. Si no se puede elegir salida, no falta redacción: **falta una
    decisión de negocio, y se pregunta**. Si aun así queda sin ancla, marcar [DUDA].
-   *(Caso —92 frases no programables en un BRD aprobado—: `references/evidencia.md`, «§11.7».)*
+   *(Caso —92 frases no programables en un BRD aprobado—: la documentación del proyecto, «§11.7».)*
 8. Cobertura: toda [RN], todo [PR] (incluidos [PR-ALT]/[PR-EXC]) y todo [CB] tienen
    al menos un [CA] que los cubre; todo [RN]/[PR] contribuye a algún [OB] o [CE] (el
    huérfano se elimina o se justifica). **Los procesos TAMBIÉN exigen criterio:**
@@ -536,7 +536,7 @@ Verificar:
    entero**: lo demás del elemento se verifica hoy; (i) **la marca se re-deriva
    contra la regla ENTERA cada vez que la regla crece**: la marca escrita durante
    una ampliación tiende a contar solo los pendientes de la ola que la amplió.
-   *(Casos: `references/evidencia.md`, «§11.9».)*
+   *(Casos: la documentación del proyecto, «§11.9».)*
 10. 🔴 **La prueba que legisla.** Un `[CA]` VERIFICA lo que una regla dice; **nunca
     introduce una decisión que ninguna regla enuncia** — una métrica, un modo, un
     aviso, un cobro. Cuando el «entonces» de un criterio no se puede rastrear al
@@ -544,7 +544,7 @@ Verificar:
     una regla** (con su dueño y su contraste) **o el criterio se recorta**. Para
     quien construye, un criterio es una obligación igual que una regla: **si
     legisla, legisla en silencio y sin dueño.** *(Caso —10 de 588 criterios—:
-    `references/evidencia.md`, «§11.10».)*
+    la documentación del proyecto, «§11.10».)*
 11. 🔴 **Cifras huérfanas.** Toda regla viva que lleve un **número con unidad**
     —días, horas, %, dinero, mensajes, intentos— declara de dónde salió, con UNA
     de cuatro marcas: cita a la investigación (`INV-XXX`) · palabras del dueño ·
@@ -557,7 +557,7 @@ Verificar:
     las filas de esa lista, con instrumento, en cada versión que la toque** —
     copiar no es recontar—. La skill hermana lo mide del lado del derivado (§5
     punto 10). *(Casos —dos de tres plazos legales falsos, copiados de otra
-    jurisdicción—: `references/evidencia.md`, «§11.11».)*
+    jurisdicción—: la documentación del proyecto, «§11.11».)*
 12. **Las coordenadas del mapa: identificador único · sintaxis · familia · taxonomía.**
     Son cuatro planos distintos y se auditan aparte: ID repetido o hueco sin
     mecanismo; ID mal formado; elemento que vive en la familia equivocada (una
@@ -660,7 +660,7 @@ le cuesta al dueño la misma conversación dos veces.
 
 *(Los casos que originaron (4) a (6) —ocho versiones en un día con veinte documentos
 contradichos, `RN-351` contra `RN-169`, 24 casos en 1.155 elementos— viven en
-`references/evidencia.md`, «Cambios posteriores».)*### Anti-patrones (prohibiciones)
+la documentación del proyecto, «Cambios posteriores».)*### Anti-patrones (prohibiciones)
 
 | # | Anti-patrón |
 |---|-------------|
@@ -686,7 +686,7 @@ contradichos, `RN-351` contra `RN-169`, 24 casos en 1.155 elementos— viven en
 | 20 | Dar por sano un BRD aprobado sin medirlo: los filtros de lectura no detectan enfermedad estructural (cobertura, inercia, hinchazón, hubs sin confirmar). Aprobado ≠ sano. |
 | 21 | Verificar los casos borde y dar por obvio el flujo principal. Lo central sin [CA] es el hueco más caro, porque es el camino que más se ejecuta. |
 | 22 | Dimensionar una corrección estructural con los casos que motivaron la alerta en vez de la lista completa del medidor (cerrar un puñado de una lista larga y declarar victoria). |
-| 23 | Recuperar una decisión de una sesión antigua y etiquetarla `[CONFIRMADO]` sin verificar QUIÉN dijo cada cifra. Lo que el asistente propuso y el usuario no respondió es `[SUPUESTO]`, nunca "textual" — una cifra lavada como cita entra con la autoridad de una cita, y una cita no se re-verifica. *(Caso: `references/evidencia.md`, «Anti-patrón 23».)* |
+| 23 | Recuperar una decisión de una sesión antigua y etiquetarla `[CONFIRMADO]` sin verificar QUIÉN dijo cada cifra. Lo que el asistente propuso y el usuario no respondió es `[SUPUESTO]`, nunca "textual" — una cifra lavada como cita entra con la autoridad de una cita, y una cita no se re-verifica. *(Caso: la documentación del proyecto, «Anti-patrón 23».)* |
 | 24 | Dar la cascada por cerrada sin correr el cazador de obsoletos, o sellar su línea base con hallazgos que no tienen fila en el enrutador. |
 | 25 | Registrar una decisión del dueño sin contrastarla contra el estándar publicado cuando existe uno distinto y la diferencia tiene costo medible. Un documento que solo registra es un taquígrafo: el dueño se entera de que estaba bajo el estándar cuando ya está construido. |
 | 26 | Escribir un criterio de aceptación cuyo «entonces» introduce una decisión que ninguna regla enuncia — la prueba que legisla (§11 punto 10). Si legisla, legisla sin dueño. |
@@ -730,7 +730,7 @@ contradichos, `RN-351` contra `RN-169`, 24 casos en 1.155 elementos— viven en
 elementos de §1 a §15**, nunca de contar ocurrencias de la etiqueta en el archivo. El
 §16 reexpone cada elemento y el §19 los nombra otra vez, así que un conteo por etiqueta
 los suma dos y tres veces. Un cuadro de cierre con cifras infladas es peor que uno sin
-cifras: se lee como medición. *(Caso: `references/evidencia.md`, «Mensaje de cierre».)*
+cifras: se lee como medición. *(Caso: la documentación del proyecto, «Mensaje de cierre».)*
 
 ---
 
