@@ -66,3 +66,9 @@
 - **`citas-verificadas.py` trata como cita toda frase entre « » de una fila del enrutador** y la busca en los elementos que la fila nombra. Las dos lecturas que una fila nombra para pedir la decisión del dueño no son citas del BRD: van sin comillas.
 - **Una afirmación sobre lo que permite una plataforma se abre antes de escribirla.** La página de desarrolladores de Mercado Libre se baja con `curl -sL -A "Mozilla/5.0"` al scratchpad (200, ~207 KB; `WebFetch` recibe 403) y se pasa a texto con un script; así se comprobó que el vendedor puede eliminar una pregunta (`INV-265`). La fila de evidencia nueva entra por `evidencia` del plan, y el aplicador agrega su fila al §16.
 - **Dos descuidos de lectura que pesaron en el chat:** listar el directorio PADRE del scratchpad vuelca cientos de carpetas de sesiones (22 KB); y un barrido de 30 coincidencias con ventanas de 210 caracteres pesó 13 KB. Se lista solo la carpeta propia y los barridos van con ventanas de 150 caracteres o menos y `--max` bajo.
+
+## Trampas medidas (08-10-2026, v5.126)
+
+- **Dos filas vivas del enrutador pueden pedir el mismo arreglo del mismo elemento** (`EB-39` y `EB-40` pedían completar el mismo paréntesis de `CA-437`). Se corrige una vez, con `fila="EB-39, EB-40"` en `E()` (el aplicador la escribe tal cual en la fila del §19), y se marcan las dos. Lo delata `citas-verificadas.py`: la cita entre « » de la otra fila ya no está en el elemento recién editado. Antes de armar el plan se mira qué otras filas vivas nombran los mismos elementos.
+- **Texto del BRD desde Python en Windows:** se imprime con `python -X utf8` (o `sys.stdout.reconfigure(encoding="utf-8")`); sin eso sale mojibake («C�MO») y las anclas parecen mal copiadas.
+- **`elemento.py`, `vecinos-brd.py` y los barridos leen `docs/` desde el directorio actual:** se corren desde la raíz del repo. Desde el scratchpad contestan «no existe … en» sin decir que la ruta es relativa.
