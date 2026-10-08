@@ -7,6 +7,8 @@ RAIZ = r"C:\Users\User\Projects\agentesIA"
 sys.path.insert(0, os.path.join(RAIZ, "tools"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import comun
+sys.path.insert(0, SP)
+from entero import elemento_entero
 BRD = comun.leer(os.path.join(RAIZ, "docs", "BRD.md"))
 cons = json.load(io.open(os.path.join(SP, "consolidado.json"), encoding="utf-8"))
 ver = {}
@@ -23,7 +25,7 @@ print("cambia_lo_que_se_programa:", dict(Counter(v.get("cambia_lo_que_se_program
 malas = 0
 for v in ver.values():
     a, b = v["par"]
-    ok = comun.contiene(comun.elemento(BRD, a), v.get("cita_clave_a", "")) and comun.contiene(comun.elemento(BRD, b), v.get("cita_clave_b", ""))
+    ok = comun.contiene(elemento_entero(BRD, a), v.get("cita_clave_a", "")) and comun.contiene(elemento_entero(BRD, b), v.get("cita_clave_b", ""))
     if not ok:
         malas += 1
 print("citas clave de verificadores que no pasan comun.contiene:", malas, "de", len(ver))
@@ -35,7 +37,7 @@ for c in cons:
 print("pares por lector de origen:", dict(sorted(por_l.items())))
 print("pares que se citan:", sum(1 for c in cons if c["se_citan_real"]), "de", len(cons), "; con una nota NT:", sum(1 for c in cons if any(i.startswith("NT-") for i in c["par"])))
 print("pares con fila previa en el enrutador:", sum(1 for c in cons if c["conocido"]), "; de esos no compatibles:", sum(1 for c in cons if c["conocido"] and ver[c["n"]]["veredicto"] != "compatible"))
-print("pares que tocan un elemento cambiado desde la v5.95:", sum(1 for c in cons if any(c["cambio"].values())), "; no compatibles:", sum(1 for c in cons if any(c["cambio"].values()) and ver[c["n"]]["veredicto"] != "compatible"))
+print("pares que tocan un elemento cambiado desde la v5.108:", sum(1 for c in cons if any(c["cambio"].values())), "; no compatibles:", sum(1 for c in cons if any(c["cambio"].values()) and ver[c["n"]]["veredicto"] != "compatible"))
 elems = {i for c in cons for i in c["par"]}
 print("elementos distintos en los pares:", len(elems))
 print()

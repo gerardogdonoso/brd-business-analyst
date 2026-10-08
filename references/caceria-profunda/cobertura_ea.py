@@ -60,7 +60,7 @@ out["L"] = {"impresos": len(vistos), "vivos": n, "rapido": len(rap_t), "media": 
 
 print("\n== ETAPA 2: relectura bidireccional (cambiado + vecinos de otro paquete) ==")
 r_imp = set(); r_rap = set(); r_med = set()
-for L in ("R1", "R2", "R3"):
+for L in ("R1", "R2", "R3", "R4"):
     lotes = lotes_de(L)
     imp = {base(i) for v in lotes.values() for i in v}
     rap = {base(i) for k in INF[L].get("rapido", []) for i in lotes.get(k, [])}

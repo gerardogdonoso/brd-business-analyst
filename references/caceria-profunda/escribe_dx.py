@@ -11,6 +11,8 @@ RAIZ = r"C:\Users\User\Projects\agentesIA"
 sys.path.insert(0, os.path.join(RAIZ, "tools"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import comun
+sys.path.insert(0, SP)
+from entero import elemento_entero
 
 def reparar(x):
     if isinstance(x, str):
@@ -66,7 +68,7 @@ def delim(q, eid):
     return ("«%s»" % q) if pref in FAMILIAS_QUE_ABRE_EL_CONTROL else ("‹%s›" % q)
 
 def citas_ok_verificador(v, a, b):
-    ta, tb = comun.elemento(BRD, a), comun.elemento(BRD, b)
+    ta, tb = elemento_entero(BRD, a), elemento_entero(BRD, b)
     qa, qb = v.get("cita_clave_a", ""), v.get("cita_clave_b", "")
     return bool(qa) and bool(qb) and comun.contiene(ta, qa) and comun.contiene(tb, qb)
 
@@ -126,7 +128,7 @@ for c in cons:
         cv = CAMBIO.get(e)
         if cv:
             cam.append("`%s` cambió en %s" % (e, ", ".join("v" + x for x in sorted(cv, key=lambda v: tuple(int(x) for x in v.split("."))))))
-    cam = ("; ".join(cam) + ".") if cam else "Ninguno cambió desde la v5.95."
+    cam = ("; ".join(cam) + ".") if cam else "Ninguno cambió desde la v5.108."
     citan = "Se citan entre sí." if c["se_citan_real"] else "No se citan."
     primer = "lector %s: %s, confianza %s" % ("/".join(c["lentes"]), "/".join(c["clases"]), "/".join(sorted(set(str(x) for x in c["confianza"]))))
     if a == b:
@@ -147,14 +149,14 @@ for c in cons:
     # 03-10-2026: decia siempre «las citas de los dos lectores pasaron el script» aunque las del segundo no pasaran
     txt_citas = ("las citas de los dos lectores pasaron el script" if ok_v
                  else "las citas del primer lector pasaron el script; las citas clave del segundo NO")
-    fila = "| **EA-%d** | ○ **SIN VERIFICAR POR LA SESIÓN PRINCIPAL** (%s; segundo lector a ciegas: **%s**; %s) | **%s.** %s *Segundo lector:* %s %s %s%s | %s | %s | %s |" % (
+    fila = "| **EB-%d** | ○ **SIN VERIFICAR POR LA SESIÓN PRINCIPAL** (%s; segundo lector a ciegas: **%s**; %s) | **%s.** %s *Segundo lector:* %s %s %s%s | %s | %s | %s |" % (
         n, primer, estado, txt_citas, sujeto, partes, limpia(sin_comillas(v.get("razon")), 1000), citan, cam, conoc, base, hacer, quien_txt)
     filas.append((n, fila))
 
 io.open(os.path.join(SP, "dx_filas.md"), "w", encoding="utf-8").write("\n".join(f for _, f in sorted(filas)) + "\n")
 d = ["| # | Par | Razón del segundo lector | Filas con los dos IDs |", "|---|---|---|---|"]
 for n, a, b, r, k in sorted(descartadas):
-    d.append("| EA-%d | `%s` · `%s` | %s | %s |" % (n, a, b, r, ", ".join("%s (%s)" % (x, e) for x, e in k[:3]) or "—"))
+    d.append("| EB-%d | `%s` · `%s` | %s | %s |" % (n, a, b, r, ", ".join("%s (%s)" % (x, e) for x, e in k[:3]) or "—"))
 io.open(os.path.join(SP, "dx_descartadas.md"), "w", encoding="utf-8").write("\n".join(d) + "\n")
 res = {"pares": len(cons), "sin_veredicto": sin_ver, "veredictos": dict(cuenta), "filas": len(filas), "descartadas": len(descartadas),
        "lineas_de_veredicto_mal_formadas": malos}

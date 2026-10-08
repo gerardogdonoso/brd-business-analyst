@@ -28,7 +28,7 @@ V, N = filas(viejo), filas(nuevo)
 cambiados = sorted(i for i in N if i in V and V[i] != N[i])
 nuevos = sorted(i for i in N if i not in V)
 quitados = sorted(i for i in V if i not in N)
-print("v5.95: %d elementos; hoy: %d; cambiados %d; nuevos %d; quitados %d" % (len(V), len(N), len(cambiados), len(nuevos), len(quitados)))
+print("ultima lectura entera: %d elementos; hoy: %d; cambiados %d; nuevos %d; quitados %d" % (len(V), len(N), len(cambiados), len(nuevos), len(quitados)))
 
 L = json.load(io.open(os.path.join(SP, "lista_cambiados.json"), encoding="utf-8"))
 u19 = set(L["union"])

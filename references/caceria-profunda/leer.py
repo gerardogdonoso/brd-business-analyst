@@ -69,13 +69,30 @@ if "--marco" in sys.argv:
     # el marco que MANDA: las diez notas de vocabulario (NT-) y las tres relaciones del dueño
     import re
     n = sys.argv[sys.argv.index("--marco") + 1]
-    if n == "1":
-        print("=== MARCO 1 de 2 · LAS DIEZ NOTAS DE VOCABULARIO (NT-001 a NT-010), texto integro de docs/BRD.md ===\n")
+    if n in ("1", "1b"):
+        # 07-10-2026: NT-001 sigue en 16 lineas de cita en bloque; antes salia solo la primera (925 de 3.136 caracteres).
+        # Y las diez notas enteras pesan ~36.000 caracteres, sobre el corte de ~30.000 de la herramienta de shell: van en dos partes.
+        bloques, actual = [], None
         for k, ln in enumerate(io.open(r"C:\Users\User\Projects\agentesIA\docs\BRD.md", encoding="utf-8"), 1):
             if ln.startswith("## 16."):
                 break
             if re.match(r"^>\s*\[NT-\d{3}\]", ln):
-                print(ln.rstrip("\n")); print()
+                actual = [ln.rstrip("\n")]; bloques.append(actual)
+            elif actual is not None and ln.startswith(">"):
+                actual.append(ln.rstrip("\n"))
+            else:
+                actual = None
+        parte1, largo = [], 0
+        for b in bloques:
+            if largo and largo + sum(len(x) for x in b) > 20000:
+                break
+            parte1.append(b); largo += sum(len(x) for x in b)
+        elegidos = parte1 if n == "1" else bloques[len(parte1):]
+        print("=== MARCO 1 (parte %s de 2) · LAS DIEZ NOTAS DE VOCABULARIO, texto integro de docs/BRD.md ===\n" % ("1" if n == "1" else "2"))
+        for b in elegidos:
+            print("\n".join(b)); print()
+        if n == "1":
+            print("--- SIGUE: la parte 2 de las notas con  --marco 1b  (léela también) ---")
     else:
         print("=== MARCO 2 de 2 · LAS TRES RELACIONES QUE MANDAN: RN-380 (mapa de entidades), RN-362 (Propietario y Asignado), RN-311 (niveles) ===\n")
         EB = json.load(io.open(os.path.join(SP, "elementos.json"), encoding="utf-8"))["elementos"]  # el marco sale de la primera etapa: los archivos _r y _x no traen estas tres

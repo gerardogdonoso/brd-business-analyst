@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """inserta_ea.py - agrega ea_bloque.md al final de docs/correcciones-brd-pendientes.md, que esta en CRLF.
-No inserta dos veces: si el titulo del bloque EA ya esta, se detiene. Comprueba despues que el archivo siga entero en CRLF."""
+No inserta dos veces: si el titulo del bloque EB ya esta, se detiene. Comprueba despues que el archivo siga entero en CRLF."""
 import io, os, sys
 SP = os.path.dirname(os.path.abspath(__file__))
 RUTA = r"C:\Users\User\Projects\agentesIA\docs\correcciones-brd-pendientes.md"
@@ -8,8 +8,8 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 bloque = io.open(os.path.join(SP, "ea_bloque.md"), encoding="utf-8").read().replace("\r\n", "\n").rstrip("\n")
 crudo = io.open(RUTA, "rb").read()
 txt = crudo.decode("utf-8")
-if "\n## Bloque EA " in txt.replace("\r\n", "\n"):
-    sys.exit("el bloque EA ya esta en el enrutador: no se inserta otra vez")
+if "\n## Bloque EB " in txt.replace("\r\n", "\n"):
+    sys.exit("el bloque EB ya esta en el enrutador: no se inserta otra vez")
 # los saltos LF sueltos que ya traia se conservan (03-10-2026: uno, al final de la fila DZ-69, de otra sesion)
 lf_sueltos = txt.replace("\r\n", "").count("\n")
 cuerpo = txt.rstrip("\r\n")

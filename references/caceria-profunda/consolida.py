@@ -66,14 +66,30 @@ for h in crudo:
         continue
     por_par[tuple(sorted(par))].append(h)
 
+LINEAS_BRD = BRD.split("\n")
+def elemento_entero(eid):
+    """comun.elemento devuelve solo la primera linea de una nota NT en cita en bloque (07-10-2026: NT-001 sigue en 16
+    lineas, 925 de 3.136 caracteres). Para una NT se le suman las lineas de continuacion que empiezan con '>'."""
+    t = comun.elemento(BRD, eid)
+    if not t or not eid.startswith("NT-"):
+        return t
+    for k, ln in enumerate(LINEAS_BRD):
+        if re.match(r"^>\s*\[%s\]" % re.escape(eid), ln):
+            extra = []
+            j = k + 1
+            while j < len(LINEAS_BRD) and LINEAS_BRD[j].startswith(">") and not re.match(r"^>\s*\[NT-\d{3}\]", LINEAS_BRD[j]):
+                extra.append(LINEAS_BRD[j].rstrip("\r")); j += 1
+            return t + ("\n" + "\n".join(extra) if extra else "")
+    return t
+
 cons = []
 for (a, b), hs in sorted(por_par.items()):
-    ta, tb = comun.elemento(BRD, a), comun.elemento(BRD, b)
+    ta, tb = elemento_entero(a), elemento_entero(b)
     ok = []
     for h in hs:
         qa, qb = h.get("cita_a", ""), h.get("cita_b", "")
         x, y = h["par"]
-        tx, ty = comun.elemento(BRD, x), comun.elemento(BRD, y)
+        tx, ty = elemento_entero(x), elemento_entero(y)
         ok.append(bool(qa) and bool(qb) and comun.contiene(tx, qa) and comun.contiene(ty, qb))
     prim = hs[0]
     cons.append({

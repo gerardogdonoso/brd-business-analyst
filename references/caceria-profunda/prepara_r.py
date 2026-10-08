@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(RAIZ, "tools"))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import comun
 
-BASE = "c7f8ef4"
+BASE = "3b091c1"
 CAB = 300
 MAXE = 19000
 NPAQ = int(sys.argv[1]) if len(sys.argv) > 1 else 2
@@ -68,9 +68,9 @@ n_pares = 0
 for t in cam:
     if t in viejo:
         dif = diferencia(viejo[t], E[t])
-        dif_txt = "LO QUE CAMBIÓ desde la v5.95 ([-quitado-] {+agregado+}; «(…)» resume texto igual):\n" + dif
+        dif_txt = "LO QUE CAMBIÓ desde la v5.108 ([-quitado-] {+agregado+}; «(…)» resume texto igual):\n" + dif
     else:
-        dif_txt = "LO QUE CAMBIÓ desde la v5.95: el elemento es NUEVO (no existía en la v5.95)."
+        dif_txt = "LO QUE CAMBIÓ desde la v5.108: el elemento es NUEVO (no existía en la v5.108)."
     vec = []
     for v in CITAS.get(t, []):
         if paq.get(v) != paq[t]:
@@ -120,5 +120,5 @@ for n, lista in enumerate(paqs, 1):
 json.dump(salida, io.open(os.path.join(SP, "paquetes_r.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"elementos": items, "citas": citas_r, "entrantes": ent_r, "cambio_en": cambio_r, "orden": list(items)},
           io.open(os.path.join(SP, "elementos_r.json"), "w", encoding="utf-8"), ensure_ascii=False)
-print("cambiados vivos: %d; nuevos (sin texto en la v5.95): %d; pares cambiado-vecino en paquetes distintos: %d; entradas: %d (partidas: %d); entrada mas larga: %d caracteres" % (
+print("cambiados vivos: %d; nuevos (sin texto en la v5.108): %d; pares cambiado-vecino en paquetes distintos: %d; entradas: %d (partidas: %d); entrada mas larga: %d caracteres" % (
     len(cam), sum(1 for t in cam if t not in viejo), n_pares, len(items), sum(1 for i in items if "·" in i), max(len(x) for x in items.values())))
