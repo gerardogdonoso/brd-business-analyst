@@ -78,6 +78,8 @@ NIVEL 1: MODO          (Problema / Feature / Construcción)
 
 ---
 
+**La forma de una pantalla no se legisla en este documento.** Lo que el dueño diga sobre cómo se ve —agrupación, íconos, medidas— se anota con sus palabras en los acuerdos de diseño del proyecto y en una fila del enrutador; el documento conserva qué se muestra, quién decide y por qué. Los patrones de pantalla y las herramientas de diseño viven en la skill hermana (paso 6).
+
 ## Principios COMPARTIDOS con la skill hermana — y por qué esta lista existe
 
 **Estas dos skills se usan juntas y una escribe lo que la otra audita**, así que un principio sobre **cómo se trabaja** —no sobre qué se escribe— tiene que estar en las dos o no sirve. **Sin esta lista, un principio nuevo entra en una y la otra no se entera**, y nadie lo nota hasta que el defecto reaparece del lado que no lo tiene. *(Relato —cuatro principios que no estaban en ninguna, uno en la skill equivocada—: la documentación del proyecto, «Principios compartidos».)*
