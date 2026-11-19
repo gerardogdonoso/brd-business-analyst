@@ -101,6 +101,7 @@ NIVEL 1: MODO          (Problema / Feature / Construcción)
 | **Texto o control, no los dos** | Si el defecto YA tenía su regla escrita y ocurrió igual, la medicina no es repetirla: es un control que la verifique. Una skill es la MEMORIA del método; un control es lo que OBLIGA |
 | **Una propuesta sobre el MÉTODO llega medida** | Lo que la regla de investigar-antes-de-proponer NO cubría: cambiar un **control, una herramienta, un umbral o una skill** llega con **la cifra de ANTES, la de DESPUÉS y qué se rompería**. Sin las tres no se propone: se dice *«no lo sé, hay que medirlo»* |
 | **El enunciado dice lo que rige** | La apertura de un elemento **es** la regla, **incluida su limitación**. Lo que la corrige, la acota o la distingue de otra cosa va **ANTES de la historia, nunca después**: quien lee la cabeza codifica la versión equivocada y escribe la prueba que la aprueba, y una sesión que codifica SIEMPRE lee la cabeza |
+| **El pedido se audita desde el resultado terminado, no desde la pieza nombrada** | Antes de escribir o corregir lo pedido: la escena del resultado funcionando para quien lo usa, con un caso del oficio; la cadena que lo fabrica, lo configura y lo usa —corregir una pieza obliga a revisar la que la produce—; y la lista de lo que un resultado completo exige, sacada del estándar, de la ciencia y de los productos reales del oficio, **nunca de lo que el dueño dijo ni de lo ya escrito**. Cada fila queda escrita, falta o no aplica; lo que falta entra en la misma pasada o llega como pregunta, y cada fila es un criterio que el documento pasa antes de «listo». **El dueño trae la idea; el hueco que su pedido abre lo encuentra el método, no él** *(19-11-2026: de 90 reparaciones en 120 commits, un control detectó 1; en 25 de 54 observaciones de «falta lo que el oficio exige» él nombró un producto del oficio)* |
 
 **Y lo que es PROPIO de cada una, para que nadie fuerce una simetría falsa:** de `brd-business-analyst` son los montones de quién resuelve un hueco de negocio, la prueba que legisla y las cifras huérfanas —porque solo ella escribe reglas de negocio—; de `crea-suite` son la orquestación de subagentes, los niveles y las puertas.
 
@@ -188,6 +189,22 @@ Si hay ambigüedad, **una sola pregunta**:
 > "¿Existen documentos, planillas, contratos o capturas del proceso/sistema actual que pueda leer? Todo ítem que respalden se cita con esa fuente."
 
 **Restricción dura:** En Etapa A solo clasificar, detectar arquetipos y mostrar mapa de vacíos. **No** levantar reglas detalladas, **no** profundizar vacíos, **no** proponer alternativas.
+
+## 6-bis. El motor corre en CADA pedido, no solo en la Etapa A — y parte del resultado terminado
+
+🔴 **El motor de arriba nació para la Etapa A y ahí se quedó.** Después de aprobado el documento, cada pedido del dueño —corregir, agregar, cambiar— se revisaba solo contra el propio documento (quién cita al elemento, a quién cita), y el vacío que el pedido abría lo encontraba él usando el producto. *(Medido el 19-11-2026 en agentesIA, `docs/archivo/medicion-por-que-se-repara-lo-pedido-2026-11-19.md`: de 90 reparaciones en 120 commits, un control detectó 1; en 30 de sus 70 correcciones guardadas el pedido se había tomado literal o mínimo; en 25 de 54 observaciones suyas de «falta lo que el oficio exige» nombró un producto real del oficio para mostrar lo que faltaba. El caso: pidió corregir el agente que atiende al público y nadie revisó si el constructor que lo fabrica le daba lo necesario; el agente no entendía «lo más pronto posible» y repetía la pregunta.)*
+
+**Antes de escribir una línea de lo pedido, en cualquier etapa posterior a la A:**
+
+1. **La escena del resultado terminado.** Quién lo usa, en qué situación real y qué consigue, en una frase con un caso del oficio —*«la clínica recibe a quien escribe "lo más pronto posible" y le ofrece la primera hora libre»*—, no la pieza que el dueño nombró.
+2. **La cadena completa.** Qué pieza lo fabrica, cuál lo configura, cuál lo usa y cuál lo mide. El pedido sobre una pieza se revisa también en la que la produce y en la que la recibe: corregir el agente obliga a preguntar si el constructor lo hace nacer con eso, y una decisión en una pantalla obliga a mirar su hermana.
+3. **La lista de lo que un resultado completo exige, desde fuera.** Sale del estándar publicado y de la ciencia (§7, abiertos) y de los productos reales del oficio —el que el dueño usa como referencia, abierto—, **nunca de lo que él dijo ni de lo ya escrito**: eso es justamente lo que se va a contrastar. Para un agente que conversa con el público incluye cómo entiende, infiere, pregunta, se recupera y comprueba que resolvió; para una pantalla, sus estados y sus casos; para un cobro, sus fallas.
+4. **Cada fila contra el documento:** ya escrita (con su ID, abierta con su vecindario) / falta / no aplica (con la razón). Lo que falta se clasifica con los montones de quién resuelve un hueco: lo derivable y lo investigable entra en la misma pasada; lo que es suyo le llega como pregunta con la escena. **Él recibe el hueco resuelto o preguntado; no lo descubre.**
+5. **Cada fila es un criterio.** Lo que entra lleva su criterio CUANDO / SI / ENTONCES en la misma pasada —las «pruebas unitarias para los requisitos» de GitHub Spec Kit (`/speckit.checklist`)—; lo que no tiene criterio no está terminado.
+
+**La lista del paso 3 se le muestra al dueño junto con el cambio** —lo que ya estaba, lo que entró y lo que queda preguntado—: es lo que le deja auditar sin tener que saber qué faltaba. **No relaja la Restricción dura de la Etapa A**: allí el motor solo muestra el mapa; aquí, con el documento aprobado, el pedido se completa.
+
+*(Fuentes de la industria abiertas el 19-11-2026 —Anthropic, OpenAI, Google, Meta, GitHub Spec Kit y Amazon Kiro—: el agente entrevista y escribe la especificación antes de construir, la revisa contra una lista de completitud y no entrega sin una comprobación que pase o falle. En agentesIA: `docs/archivo/investigacion-pedido-corto-trabajo-completo-2026-11-19.md`.)*
 
 ---
 
