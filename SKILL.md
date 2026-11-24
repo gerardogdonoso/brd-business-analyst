@@ -102,6 +102,7 @@ NIVEL 1: MODO          (Problema / Feature / Construcción)
 | **Una propuesta sobre el MÉTODO llega medida** | Lo que la regla de investigar-antes-de-proponer NO cubría: cambiar un **control, una herramienta, un umbral o una skill** llega con **la cifra de ANTES, la de DESPUÉS y qué se rompería**. Sin las tres no se propone: se dice *«no lo sé, hay que medirlo»* |
 | **El enunciado dice lo que rige** | La apertura de un elemento **es** la regla, **incluida su limitación**. Lo que la corrige, la acota o la distingue de otra cosa va **ANTES de la historia, nunca después**: quien lee la cabeza codifica la versión equivocada y escribe la prueba que la aprueba, y una sesión que codifica SIEMPRE lee la cabeza |
 | **El pedido se audita desde el resultado terminado, no desde la pieza nombrada** | Antes de escribir o corregir lo pedido: la escena del resultado funcionando para quien lo usa, con un caso del oficio; la cadena que lo fabrica, lo configura y lo usa —corregir una pieza obliga a revisar la que la produce—; y la lista de lo que un resultado completo exige, sacada del estándar, de la ciencia y de los productos reales del oficio, **nunca de lo que el dueño dijo ni de lo ya escrito**. Cada fila queda escrita, falta o no aplica; lo que falta entra en la misma pasada o llega como pregunta, y cada fila es un criterio que el documento pasa antes de «listo». **El dueño trae la idea; el hueco que su pedido abre lo encuentra el método, no él** *(19-11-2026: de 90 reparaciones en 120 commits, un control detectó 1; en 25 de 54 observaciones de «falta lo que el oficio exige» él nombró un producto del oficio)* |
+| **Investigar con método, no solo con regla** | Arranca cuando el dueño deja ver un vacío —no sabe, pregunta cómo se hace o qué existe, duda entre paréntesis, pregunta por el mundo de afuera—, cuando él escribe «investiga», antes de afirmar algo de afuera y cuando su pedido abre un vacío que él no nombró. Después: clasificar, formular, elegir la fuente según la pregunta, buscar, verificar y parar. **Lo no investigado en el turno se dice «no lo he comprobado» y se investiga en ese mismo turno, en segundo plano.** Entero, idéntico en las dos: `references/metodo-de-investigacion.md` |
 
 **Y lo que es PROPIO de cada una, para que nadie fuerce una simetría falsa:** de `brd-business-analyst` son los montones de quién resuelve un hueco de negocio, la prueba que legisla y las cifras huérfanas —porque solo ella escribe reglas de negocio—; de `crea-suite` son la orquestación de subagentes, los niveles y las puertas.
 
@@ -221,9 +222,11 @@ Si hay ambigüedad, **una sola pregunta**:
 
 **Sin herramientas:** declarar explícitamente "No tengo acceso a búsqueda web", marcar como `[PENDIENTE-INVESTIGACION]`.
 
-**Límites:** ✅ leyes, mercado, competencia, tecnología disponible. ❌ stack, bases de datos, frameworks, arquitectura, código.
+**Límites:** ✅ leyes, mercado, competencia, tecnología disponible, y la técnica para construir agentes que publican los laboratorios (instrucciones, herramientas, contexto, memoria, evaluación). ❌ elegir el stack, las bases de datos, los frameworks, la arquitectura o el código: eso lo decide el documento técnico. **Cómo se investiga —los siete pasos— está en `references/metodo-de-investigacion.md`** (principio compartido «Investigar con método, no solo con regla»; 24-11-2026).
 
 ### 7.2 Protocolo NO-SE → INVESTIGO
+
+**Las frases de abajo son solo una de las cuatro formas en que el usuario deja ver un vacío**, y casi no las usa: en 3.382 mensajes del dueño de `agentesIA`, «ni idea» salió en 1 y «tú dime» en 1 (medido el 24-11-2026). Las cuatro formas y el resto del método están en `references/metodo-de-investigacion.md`.
 
 **Se activa cuando el usuario dice:** "no sé", "no tengo idea", "nunca lo pensé", "no estoy seguro", "no manejo ese dato", "ni idea", "no soy experto", "tú dime".
 
