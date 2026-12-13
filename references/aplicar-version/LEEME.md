@@ -102,7 +102,7 @@
 - **Un `viejo` repetido en dos elementos hace fallar el anclaje:** `🔑 **Regla de lectura para la sesión que codifique:` estaba en dos notas; se alarga el ancla con las palabras que siguen. Y dos ediciones que parten del mismo ancla en el mismo elemento chocan por «SOLAPE»: se fusionan en una sola con `fila="ED-1, ED-5"`.
 - **Nombres de pasos y cláusulas con los mismos numerales se leen mal:** la regla nueva de la línea de progreso tenía las cláusulas (1) a (4) y los pasos (1) a (4); «el paso (3)» era ambiguo. Los pasos se nombran «paso 1» a «paso 4» y las cláusulas conservan (1) a (4).
 - **Una marca `[A CALIBRAR]` no lleva comillas invertidas adentro** (`decisiones-abiertas.py` las trata como parte del code span) y su «se mide» va dentro de los primeros 200 caracteres; una marca `[PENDIENTE]` para el abogado se evita cuando el elemento que lo lleva (`PE-014`) ya rastrea la pregunta: queda el texto «mientras el abogado no responda…».
-- **El estado visible en la cabecera del BRD crece una línea de ~50 KB por versión** (`# Versión: …`): el `resumen` del plan se cuenta con `len()` sobre las listas y se mantiene a una pantalla.
+- **El estado visible en la cabecera del BRD crece una línea de ~50 KB por versión** (`# Versión: …`): el `resumen` del plan se cuenta con `len()` sobre las listas y se mantiene a una pantalla. *(Sin efecto desde la v5.369: el aplicador reemplaza la línea entera; ver «Trampas medidas (13-12-2026, v5.369)».)*
 
 ## Trampas medidas (11-10-2026, v5.130)
 
