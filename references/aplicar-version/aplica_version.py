@@ -194,9 +194,17 @@ def main():
         sys.exit(1)
 
     # 3. cabecera
-    ant = re.search(r"(?m)^# Versión: (\d+\.\d+) \(APROBADA — ", b)
+    # v5.369 (fila HL-1 del enrutador): se reemplaza la LINEA ENTERA; antes se anteponia el resumen y la linea
+    # acumulaba el de cada version (225.728 caracteres en la v5.368). El resumen de cada version vive en su fila del §19.
+    ant = re.search(r"(?m)^# Versión: (\d+\.\d+) \(APROBADA — .*$", b)
     assert ant, "cabecera"
-    b = b.replace(ant.group(0), "# Versión: %s (APROBADA — **v%s: %s** · " % (v, v, plan["resumen"]), 1)
+    vieja_cab = ant.group(0)
+    b = b[:ant.start()] + "# Versión: %s (APROBADA — **v%s: %s**)" % (v, v, plan["resumen"]) + b[ant.end():]
+    if plan.get("mudar_cabecera"):  # una sola vez (v5.369): la linea acumulada va entera al historial
+        mc = plan["mudar_cabecera"]
+        k = h.find(mc["antes_de"])
+        assert k >= 0, "ancla del historial para la cabecera"
+        h = h[:k] + "## " + mc["titulo"] + "\n\n> " + mc["nota"] + "\n\n" + vieja_cab + "\n\n" + h[k:]
 
     # 4. fila del §19, y lo que pasa de diez versiones se muda al historial
     nuevos_ids = [nv["id"] for nv in plan.get("nuevos", [])] + [iv["id"] for iv in plan.get("evidencia", [])] + notas_ids
@@ -211,7 +219,8 @@ def main():
     if nuevos16:
         col += "; §16 Trazabilidad"
     col += "."
-    motivo = plan["motivo"]
+    # v5.369 (fila HL-1): la cabecera ya no acumula, asi que el resumen de la version queda en su fila del §19
+    motivo = "**Resumen de la versión:** %s. " % plan["resumen"] + plan["motivo"]
     if plan.get("revisados"):
         # En la columna de IDs quedan solo los criterios de elementos con nota de esta version (los que
         # exige prueba-rezagada); el resto va al Motivo, para que docs-fresh no los cuente como tocados.
