@@ -15,7 +15,7 @@ P = json.load(io.open(os.path.join(SP, "paquetes.json"), encoding="utf-8"))
 tam = {p["lente"]: p["n"] for p in P["paquetes"]}
 LC = json.load(io.open(os.path.join(SP, "lista_cambiados.json"), encoding="utf-8"))
 
-IDL = re.compile(r'^[\s>*\-`]*((?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3})[`\s]*\|')
+IDL = re.compile(r'^[\s>*\-`]*((?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3,4})[`\s]*\|')
 
 def lotes_de(L):
     lotes = {}

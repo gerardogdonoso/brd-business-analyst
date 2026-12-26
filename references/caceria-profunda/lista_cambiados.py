@@ -9,8 +9,8 @@ sys.path.insert(0, r"C:\Users\User\Projects\agentesIA\tools")
 RAIZ = r"C:\Users\User\Projects\agentesIA"
 PREF = (r'AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|'
         r'OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|INV|NT|DE')
-TOK = re.compile(r'\b((?:%s))-(\d{3})\b' % PREF)
-RANGO = re.compile(r'\b((?:%s))-(\d{3})\s+a\s+((?:%s))-(\d{3})\b' % (PREF, PREF))
+TOK = re.compile(r'\b((?:%s))-(\d{3,4})\b' % PREF)
+RANGO = re.compile(r'\b((?:%s))-(\d{3,4})\s+a\s+((?:%s))-(\d{3,4})\b' % (PREF, PREF))
 
 def ids_de(texto):
     out = []

@@ -34,6 +34,9 @@ Cada corrida se hace con las herramientas copiadas a la carpeta de la sesión y 
 - **Un lector puede lanzar sus propios subagentes** aunque el encargo no lo pida, y sus tokens no entran en la cifra de su informe. Si no se quiere, el encargo lo prohíbe; si se acepta, se pide el número de agentes y los tokens de cada uno.
 - **Si se corre una vista previa de `consolida.py`**, se borra `numeracion.json` antes de la corrida definitiva: la numeración de los pares queda fija desde la primera corrida y los números de la vista previa dejarían de ser los de los verificadores.
 - **El reparto de paquetes se mide antes** (`prepara_r.py <N>`): con muchos cambiados y vecinos de otro paquete, pocos paquetes dejan al primero con medio megabyte y uno más lo deja en ~300 KB.
+- **El modelo barato no sostiene paquetes grandes.** Con paquetes de relectura de ~500 KB, Sonnet hojeó los seis que recibió (lotes volcados a archivos sin leer, entradas recortadas, decisiones por la cabeza del vecino) y hubo que repetirlos con Opus; con ~280 KB los había sostenido. El piloto se corre con el modelo y el tamaño de paquete de cada etapa, y el informe de un lector que terminó en minutos se lee antes de aceptarlo: si declara lotes sin leer, el paquete se repite. Al repetirlo se mueven antes sus archivos de registro (`leido_`, `estado_`, `hallazgos_`) a otra carpeta, y se conservan sus hallazgos con otro nombre.
+- **La memoria del equipo pone el techo de lectores a la vez.** En un equipo de 7,7 GB, diez a doce lectores dejaron menos de 1 GB libre y los scripts fallaron con MemoryError; el encargo dice que el comando que falla se repite, y no se lanzan más de unos diez a la vez.
+- **El costo se proyecta con el piloto:** con Opus, cerca de un token por byte del paquete (498.466 tokens por 498 KB).
 
 ## Antes de correrlo
 

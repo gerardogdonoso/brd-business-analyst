@@ -64,7 +64,7 @@ FAMILIAS_QUE_ABRE_EL_CONTROL = {"RN", "PR", "AL", "AL-F", "RE", "CB", "CA", "CE"
 
 def delim(q, eid):
     """Cita literal entre « » si el control sabe abrir la familia del elemento de donde sale; entre ‹ › si no (AC, NT, AC-ECO, DA-CON, BN)."""
-    pref = re.sub(r"-\d{3}$", "", eid)
+    pref = re.sub(r"-\d{3,4}$", "", eid)
     return ("«%s»" % q) if pref in FAMILIAS_QUE_ABRE_EL_CONTROL else ("‹%s›" % q)
 
 def citas_ok_verificador(v, a, b):

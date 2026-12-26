@@ -16,7 +16,7 @@ RAPIDO = {"L1": [17, 18, 19], "L2": [3, 5, 7, 10, 12], "L3": [7, 14, 15, 16, 18,
           "L4": [12, 14, 15, 16, 17, 18], "L5": [4, 5, 8, 10, 12, 15, 19, 21, 22, 23, 24, 25]}
 MEDIA = {"L1": [11, 12, 20], "L2": [20, 21], "L3": [], "L4": [], "L5": []}
 
-IDL = re.compile(r'^[\s>*\-`]*((?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3})[`\s]*\|')
+IDL = re.compile(r'^[\s>*\-`]*((?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3,4})[`\s]*\|')
 tot_imp = tot_rap = tot_fich = 0
 rap_cambiados = 0; vistos = set(); fichados = set(); rapidos = set()
 for L in sorted(RAPIDO):

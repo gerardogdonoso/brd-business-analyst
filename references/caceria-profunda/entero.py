@@ -18,7 +18,7 @@ def elemento_entero(BRD, eid):
         if re.match(r"^>\s*\[%s\]" % re.escape(eid), ln):
             extra = []
             j = k + 1
-            while j < len(L) and L[j].startswith(">") and not re.match(r"^>\s*\[NT-\d{3}\]", L[j]):
+            while j < len(L) and L[j].startswith(">") and not re.match(r"^>\s*\[NT-\d{3,4}\]", L[j]):
                 extra.append(L[j].rstrip("\r")); j += 1
             return t + ("\n" + "\n".join(extra) if extra else "")
     return t

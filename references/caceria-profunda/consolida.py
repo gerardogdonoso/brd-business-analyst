@@ -30,7 +30,7 @@ BRD = comun.leer(os.path.join(RAIZ, "docs", "BRD.md"))
 D = json.load(io.open(os.path.join(SP, "elementos.json"), encoding="utf-8"))
 E, CITAS, CAMBIO = D["elementos"], D["citas"], D["cambio_en"]
 
-TOK = re.compile(r'\b(?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3}\b')
+TOK = re.compile(r'\b(?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3,4}\b')
 ROW = re.compile(r'^\|\s*\*{0,2}([A-Z]{1,3}-\d+)\*{0,2}\s*\|')
 filas_enr = []
 for ruta_enr, etiqueta in (("correcciones-brd-pendientes.md", None), (os.path.join("archivo", "correcciones-aplicadas.md"), "archivada")):
@@ -77,7 +77,7 @@ def elemento_entero(eid):
         if re.match(r"^>\s*\[%s\]" % re.escape(eid), ln):
             extra = []
             j = k + 1
-            while j < len(LINEAS_BRD) and LINEAS_BRD[j].startswith(">") and not re.match(r"^>\s*\[NT-\d{3}\]", LINEAS_BRD[j]):
+            while j < len(LINEAS_BRD) and LINEAS_BRD[j].startswith(">") and not re.match(r"^>\s*\[NT-\d{3,4}\]", LINEAS_BRD[j]):
                 extra.append(LINEAS_BRD[j].rstrip("\r")); j += 1
             return t + ("\n" + "\n".join(extra) if extra else "")
     return t

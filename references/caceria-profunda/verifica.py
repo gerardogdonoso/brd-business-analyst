@@ -20,7 +20,7 @@ E, CITAS, CAMBIO = D["elementos"], D["citas"], D["cambio_en"]
 P = json.load(io.open(os.path.join(SP, "paquetes.json"), encoding="utf-8"))
 
 # enrutador: una linea por fila; que IDs del BRD nombra y en que estado esta
-TOK = re.compile(r'\b(?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3}\b')
+TOK = re.compile(r'\b(?:AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT)-\d{3,4}\b')
 ROW = re.compile(r'^\|\s*\*{0,2}([A-Z]{1,3}-\d+)\*{0,2}\s*\|')
 filas_enr = []
 for ruta_enr, etiqueta in (("correcciones-brd-pendientes.md", None), (os.path.join("archivo", "correcciones-aplicadas.md"), "archivada")):

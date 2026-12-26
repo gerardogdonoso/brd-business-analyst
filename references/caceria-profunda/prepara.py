@@ -15,8 +15,8 @@ bb = importlib.util.module_from_spec(spec); spec.loader.exec_module(bb)
 
 PREF = (r'AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|'
         r'OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT')
-FILA = re.compile(r'^\|\s*((?:%s)-\d{3})\s*\|(.*)$' % PREF)
-TOKEN = re.compile(r'\b(?:%s|INV)-\d{3}\b' % PREF)
+FILA = re.compile(r'^\|\s*((?:%s)-\d{3,4})\s*\|(.*)$' % PREF)
+TOKEN = re.compile(r'\b(?:%s|INV)-\d{3,4}\b' % PREF)
 
 # 1) elementos vivos: primera fila por ID, solo §1 a §15 (antes de «## 16»)
 elementos = {}

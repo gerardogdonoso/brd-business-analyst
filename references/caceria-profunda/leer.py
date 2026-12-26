@@ -76,7 +76,7 @@ if "--marco" in sys.argv:
         for k, ln in enumerate(io.open(r"C:\Users\User\Projects\agentesIA\docs\BRD.md", encoding="utf-8"), 1):
             if ln.startswith("## 16."):
                 break
-            if re.match(r"^>\s*\[NT-\d{3}\]", ln):
+            if re.match(r"^>\s*\[NT-\d{3,4}\]", ln):
                 actual = [ln.rstrip("\n")]; bloques.append(actual)
             elif actual is not None and ln.startswith(">"):
                 actual.append(ln.rstrip("\n"))

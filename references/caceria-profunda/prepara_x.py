@@ -23,7 +23,7 @@ for p in P["paquetes"]:
 
 PREFS = r'AL-F|DA-IN|DA-OUT|DA-CON|DA-EST|AC-ECO|AC-REG|PR-ALT|PR-EXC|OB|AL|AC|PR|RN|CB|CE|PZ|RE|SA|RG|PE|BN|CA|NT'
 IDL = re.compile(r'^[\s>*\-`]*(.+?)[`\s]*\|(.*)$')
-TOKEN_ID = re.compile(r'^(?:(%s)-)?(\d{3})$' % PREFS)
+TOKEN_ID = re.compile(r'^(?:(%s)-)?(\d{3,4})$' % PREFS)
 
 def ids_de_cabeza(cab):
     """IDs de la cabeza de una ficha. Acepta un ID solo, «(leido)» detras, y grupos como CA-281/297/360 o RN-1, CB-2:
