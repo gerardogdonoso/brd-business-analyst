@@ -34,6 +34,8 @@ Las frases completas, con sus variantes y lo que se descartó por dar falsas ala
 
 La pregunta en una línea; sus subpreguntas; y para cada subpregunta, **qué respuesta la cerraría**. La lista de lo que exige una respuesta completa sale del estándar, de la ciencia y de los productos reales del oficio, **nunca de las palabras del dueño ni de lo ya escrito**.
 
+**Y antes de buscar se escribe a qué piezas del sistema alcanza la pregunta y con quién trabaja cada una** —todas las que declara el `CLAUDE.md` del proyecto; en `agentesIA`, las siete—. Si el tema no toca a ninguna —una ley, un precio—, se dice en una frase por qué.
+
 ## 4. Las fuentes, según el tipo de pregunta
 
 | Pregunta | Fuente primaria |
@@ -64,6 +66,7 @@ La pregunta en una línea; sus subpreguntas; y para cada subpregunta, **qué res
 ## 7. Entregar y parar
 
 - **Se para** cuando cada subpregunta tiene su fuente abierta o queda escrita como «no encontrado tras dos barridos».
+- **Cada hallazgo dice a qué pieza le sirve, y ninguna conclusión habla «del sistema» si miró una sola.** Un dato que no calza con una pieza se prueba en las demás antes de descartarlo. *(26-12-2026, `agentesIA`: un estudio de agentes en producción se comparó solo con el agente que atiende al público, porque el 52% de esos sistemas sirve a empleados, y casi se descartó lo que servía a los agentes internos; lo vio el dueño.)*
 - **El informe va a un archivo**; al chat llega lo corto que fije el proyecto (en `agentesIA`, 230 palabras o menos), con lo que quedó sin confirmar.
 - **Si no se investiga en ese turno, se dice «no lo he comprobado» y la investigación arranca en el mismo turno, en segundo plano: nunca en silencio.**
 
